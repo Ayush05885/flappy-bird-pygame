@@ -1,6 +1,11 @@
 # Flappy Bird (Python & Pygame)
 
-A 2D Flappy Bird clone built with Python and Pygame. The game logic is separated from rendering and audio so physics, collisions, scoring, and high-score persistence can be tested directly with `pytest`.
+[![Play Live Demo](https://img.shields.io/badge/Play%20Live-GitHub%20Pages-00A8B5?style=for-the-badge)](https://ayush05885.github.io/flappy-bird-pygame/)
+[![CI](https://github.com/Ayush05885/flappy-bird-pygame/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayush05885/flappy-bird-pygame/actions/workflows/ci.yml)
+
+A 2D Flappy Bird clone built with Python and Pygame. The game logic is separated from rendering and audio so physics, collisions, scoring, and high-score persistence can be tested directly with `pytest`. The same Python source also builds to WebAssembly via `pygbag` and runs directly in the browser on GitHub Pages.
+
+**[Play it in your browser →](https://ayush05885.github.io/flappy-bird-pygame/)** *(takes a few seconds to load the Python runtime on first visit)*
 
 ## Screenshots
 

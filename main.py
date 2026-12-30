@@ -1,14 +1,16 @@
-"""Entry point for running Flappy Bird."""
+"""Entry point for running Flappy Bird on desktop or in the browser (pygbag)."""
 
 from __future__ import annotations
+
+import asyncio
 
 from flappy_bird.game import FlappyBirdApp
 
 
-def main() -> None:
+async def main() -> None:
     """Launch the Flappy Bird game window."""
-    FlappyBirdApp().run()
+    await FlappyBirdApp().run()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
