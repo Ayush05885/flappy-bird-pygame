@@ -27,8 +27,8 @@ class GameRenderer:
         self._sky = self._build_sky_surface()
         self._font_title = pygame.font.SysFont("segoeui,arial,sans", 44, bold=True)
         self._font_score = pygame.font.SysFont("segoeui,arial,sans", 52, bold=True)
-        self._font_heading = pygame.font.SysFont("segoeui,arial,sans", 28, bold=True)
-        self._font_body = pygame.font.SysFont("segoeui,arial,sans", 18, bold=False)
+        self._font_heading = pygame.font.SysFont("segoeui,arial,sans", 25, bold=True)
+        self._font_body = pygame.font.SysFont("segoeui,arial,sans", 16, bold=False)
         self._font_small = pygame.font.SysFont("segoeui,arial,sans", 14, bold=True)
 
     def _build_sky_surface(self) -> pygame.Surface:
@@ -250,7 +250,7 @@ class GameRenderer:
         sub = self._font_small.render("PYTHON  •  PYGAME", True, self.palette.accent)
         surface.blit(sub, sub.get_rect(center=badge_rect.center))
 
-        card = pygame.Rect(cx - 148, 360, 296, 134)
+        card = pygame.Rect(cx - 178, 360, 356, 134)
         self._draw_panel(surface, card)
         self._draw_shadow_text(surface, "Press SPACE or Click", self._font_heading, self.palette.white, (cx, 398), 1)
         hint = self._font_body.render("P: Pause   •   M: Mute   •   Esc: Quit", True, self.palette.text_muted)
@@ -260,7 +260,7 @@ class GameRenderer:
 
     def _draw_pause_overlay(self, surface: pygame.Surface) -> None:
         cx = self.config.width // 2
-        card = pygame.Rect(cx - 132, 238, 264, 130)
+        card = pygame.Rect(cx - 166, 238, 332, 130)
         self._draw_panel(surface, card)
         self._draw_shadow_text(surface, "Paused", self._font_heading, self.palette.white, (cx, 280), 2)
         hint = self._font_body.render("Press P to resume  •  R to restart", True, self.palette.text_muted)
@@ -268,7 +268,7 @@ class GameRenderer:
 
     def _draw_gameover_overlay(self, surface: pygame.Surface, score: int, high_score: int) -> None:
         cx = self.config.width // 2
-        card = pygame.Rect(cx - 146, 154, 292, 214)
+        card = pygame.Rect(cx - 166, 154, 332, 214)
         self._draw_panel(surface, card)
         self._draw_shadow_text(surface, "Game Over", self._font_heading, self.palette.accent, (cx, 194), 2)
 

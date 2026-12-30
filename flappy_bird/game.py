@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import sys
 from pathlib import Path
 
 import pygame
@@ -64,7 +66,7 @@ class FlappyBirdApp:
             elif self.state.flap():
                 self.sound.play_flap()
 
-    def run(self) -> None:
+    async def run(self) -> None:
         """Run the fixed-cap main loop until the player quits."""
         try:
             while self.running:
@@ -81,6 +83,8 @@ class FlappyBirdApp:
 
                 self.renderer.draw(self.screen, self.state, muted=not self.sound.enabled)
                 pygame.display.flip()
+                await asyncio.sleep(0)
         finally:
             save_high_score(self.highscore_path, self.state.high_score)
-            pygame.quit()
+            if sys.platform != "emscripten":
+                pygame.quit()
